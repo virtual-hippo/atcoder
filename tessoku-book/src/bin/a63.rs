@@ -23,7 +23,7 @@ fn main() {
         n: usize,
         m: usize,
     }
-    let mut graph = vec![vec![]; n+1];
+    let mut graph = vec![vec![]; n + 1];
     for _ in 0..m {
         input! {
             a: usize,
@@ -36,6 +36,4 @@ fn main() {
     for i in 1..=n {
         println!("{}", dist[i]);
     }
-    
 }
-

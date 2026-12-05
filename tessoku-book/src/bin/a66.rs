@@ -12,10 +12,7 @@ struct UnionFind {
 
 impl UnionFind {
     fn new(n: usize) -> Self {
-        UnionFind {
-            par: vec![0; n+1],
-            siz: vec![1; n+1],
-        }
+        UnionFind { par: vec![0; n + 1], siz: vec![1; n + 1] }
     }
 
     fn root(&self, x: usize) -> usize {
@@ -59,9 +56,9 @@ fn main() {
             (x,u,v): (usize, usize, usize),
         }
         if x == 1 {
-            graph.unite(u,v);
+            graph.unite(u, v);
         } else if x == 2 {
-            if graph.same(u,v) {
+            if graph.same(u, v) {
                 println!("Yes");
             } else {
                 println!("No");
@@ -69,4 +66,3 @@ fn main() {
         }
     }
 }
-

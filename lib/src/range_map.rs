@@ -7,10 +7,7 @@ pub struct RangeMap {
 
 impl RangeMap {
     pub fn new() -> Self {
-        Self {
-            range_map: BTreeMap::new(),
-            total_length: 0,
-        }
+        Self { range_map: BTreeMap::new(), total_length: 0 }
     }
 
     /// 点 x を含む区間 [p_left, p_right) があれば Some((p_left, p_right)) を返す
@@ -36,7 +33,8 @@ impl RangeMap {
         }
 
         // 1. マージ対象の区間を収集し、マージ後の範囲を計算
-        let (merged_left, merged_right, ranges_to_remove) = self.collect_overlapping_ranges(left, right);
+        let (merged_left, merged_right, ranges_to_remove) =
+            self.collect_overlapping_ranges(left, right);
 
         // 2. 重なる区間を削除
         for p_left in ranges_to_remove {
@@ -74,7 +72,9 @@ impl RangeMap {
         }
 
         // left より大きい左端を持つ区間で、right と重なる or 隣接するものを収集
-        for (&p_left, &p_right) in self.range_map.range((Bound::Excluded(left), Bound::Included(right))) {
+        for (&p_left, &p_right) in
+            self.range_map.range((Bound::Excluded(left), Bound::Included(right)))
+        {
             merged_right = merged_right.max(p_right);
             ranges_to_remove.push(p_left);
         }
@@ -133,7 +133,9 @@ impl RangeMap {
         }
 
         // 左端が (left, right) にある区間を収集
-        for (&p_left, &p_right) in self.range_map.range((Bound::Excluded(left), Bound::Excluded(right))) {
+        for (&p_left, &p_right) in
+            self.range_map.range((Bound::Excluded(left), Bound::Excluded(right)))
+        {
             // left < p_left < right
             ranges_to_remove.push(p_left);
 

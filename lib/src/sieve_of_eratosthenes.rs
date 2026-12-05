@@ -59,10 +59,7 @@ impl Sieve {
     }
 
     pub fn factor_list(&self, x: usize) -> Vec<usize> {
-        iterate(x, |&s| s / self.f[s])
-            .take_while(|&s| s > 1)
-            .map(|s| self.f[s])
-            .collect()
+        iterate(x, |&s| s / self.f[s]).take_while(|&s| s > 1).map(|s| self.f[s]).collect()
     }
 
     pub fn factor(&self, x: usize) -> Vec<(usize, usize)> {

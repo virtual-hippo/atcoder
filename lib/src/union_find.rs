@@ -9,11 +9,7 @@ pub struct UnionFind {
 
 impl UnionFind {
     pub fn new(n: usize) -> Self {
-        UnionFind {
-            par: vec![0; n + 1],
-            siz: vec![1; n + 1],
-            sid: vec![0; n + 1],
-        }
+        UnionFind { par: vec![0; n + 1], siz: vec![1; n + 1], sid: vec![0; n + 1] }
     }
 
     pub fn root(&self, x: usize) -> usize {

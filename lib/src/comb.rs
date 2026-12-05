@@ -13,7 +13,8 @@ pub mod comb {
         fn new(n: usize) -> Self {
             let mut d = vec![Mint::new(0), Mint::new(1)];
             for i in 2..n {
-                let v = (-d[(Mint::modulus() as usize) % i]) * Mint::new((Mint::modulus() as usize) / i);
+                let v = (-d[(Mint::modulus() as usize) % i])
+                    * Mint::new((Mint::modulus() as usize) / i);
                 d.push(v);
             }
             ModInv { d }

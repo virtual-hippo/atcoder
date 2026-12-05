@@ -6,11 +6,7 @@ fn main() {
         n: usize,
         xy: [(usize, usize); n],
     }
-    let xy = xy
-        .iter()
-        .copied()
-        .sorted_by_key(|&(x, y)| (x, std::cmp::Reverse(y)))
-        .collect_vec();
+    let xy = xy.iter().copied().sorted_by_key(|&(x, y)| (x, std::cmp::Reverse(y))).collect_vec();
 
     let dp = (0..n).fold(vec![], |mut dp, i| {
         let (_, y) = xy[i];

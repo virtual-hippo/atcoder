@@ -82,12 +82,7 @@ pub struct MaxSubArrayState {
 }
 impl MaxSubArrayState {
     pub fn from_value(x: i64) -> Self {
-        Self {
-            max: x.max(0),
-            prefix: x.max(0),
-            suffix: x.max(0),
-            sum: x,
-        }
+        Self { max: x.max(0), prefix: x.max(0), suffix: x.max(0), sum: x }
     }
 }
 
