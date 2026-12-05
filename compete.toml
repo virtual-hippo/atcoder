@@ -41,10 +41,21 @@ fn main() {
 
 // ------------------------------------------------------------------------------------------------
 // libs
+// 以下のコードには、コンテスト前に生成 AI を用いて作成し公開したものを含みます。
+// 参照: https://github.com/virtual-hippo/atcoder
 // ------------------------------------------------------------------------------------------------
 pub fn print_vec_1line<T: std::fmt::Display>(arr: &[T]) {
     let msg = arr.iter().map(|x| format!("{}", x)).join(" ");
     println!("{}", msg);
+}
+
+/// (i, j) の上下左右のうち、h×w のグリッド内にあるマスを返す
+pub fn neighbors(i: usize, j: usize, h: usize, w: usize) -> impl Iterator<Item = (usize, usize)> {
+    [(-1, 0), (1, 0), (0, -1), (0, 1)].into_iter().filter_map(move |(di, dj)| {
+        let ni = i.checked_add_signed(di)?;
+        let nj = j.checked_add_signed(dj)?;
+        (ni < h && nj < w).then_some((ni, nj))
+    })
 }
 '''
 
