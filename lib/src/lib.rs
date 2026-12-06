@@ -6,6 +6,7 @@ pub mod dijkstra;
 pub mod divisor;
 pub mod gcd;
 pub mod grid;
+pub mod pair_codec;
 pub mod range_fenwick_tree;
 pub mod range_map;
 pub mod recursive;
