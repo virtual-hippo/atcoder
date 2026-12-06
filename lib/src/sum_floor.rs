@@ -1,3 +1,4 @@
+use cargo_snippet::snippet;
 ///
 /// (0..n).map(|i| n / i).sum() を O(√N) で求める
 /// # Reference
@@ -8,6 +9,7 @@
 ///     - https://atcoder.jp/contests/abc230/editorial/3015
 ///     - https://atcoder.jp/contests/abc230/editorial/5127
 ///
+#[snippet("lib_sum_floor")]
 pub mod sum_floor {
     use itertools::Itertools;
 

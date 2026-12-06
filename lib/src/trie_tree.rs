@@ -1,3 +1,4 @@
+use cargo_snippet::snippet;
 /// トライ木（Trie）
 ///
 /// 文字列を効率的に管理する木構造。各ノードが1文字に対応し、根から葉へのパスが1つの文字列を表す。
@@ -5,6 +6,7 @@
 ///
 /// 参考:
 /// - https://algo-logic.info/trie-tree/
+#[snippet("lib_trie_tree")]
 pub mod trie_tree {
 
     ///

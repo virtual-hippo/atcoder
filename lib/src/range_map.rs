@@ -1,10 +1,13 @@
+use cargo_snippet::snippet;
 use std::collections::BTreeMap;
 use std::ops::Bound;
+#[snippet("lib_range_map", prefix = "use std::ops::Bound;")]
 pub struct RangeMap {
     range_map: BTreeMap<i64, i64>,
     total_length: i64,
 }
 
+#[snippet("lib_range_map")]
 impl RangeMap {
     pub fn new() -> Self {
         Self { range_map: BTreeMap::new(), total_length: 0 }

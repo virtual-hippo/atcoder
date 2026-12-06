@@ -1,3 +1,4 @@
+use cargo_snippet::snippet;
 use itertools::*;
 
 /// 約数一覧を取得
@@ -7,6 +8,7 @@ use itertools::*;
 ///
 /// assert_eq!(get_divisors(6), vec![1,2,3,6]);
 /// ```
+#[snippet("lib_divisors")]
 pub fn get_divisors(n: usize) -> Vec<usize> {
     (1_usize..)
         .take_while(|&x| x.pow(2) <= n)

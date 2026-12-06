@@ -1,7 +1,9 @@
+use cargo_snippet::snippet;
 use itertools::*;
 
 // エラトステネスの篩
 // https://algo-method.com/descriptions/64
+#[snippet("lib_sieve_of_eratosthenes")]
 pub fn sieve_of_eratosthenes(n: usize) -> Vec<bool> {
     // 素数がtrueとなったベクタ
     let mut init = vec![true; n + 1];
@@ -21,6 +23,7 @@ pub fn sieve_of_eratosthenes(n: usize) -> Vec<bool> {
 
 // abc445-e (1 - N までの素因数を高速に求めることができる)
 // https://www.youtube.com/watch?v=QZYvzw9Wi5E&t=2238s
+#[snippet("lib_sieve")]
 pub struct Sieve {
     /// 最小の素因数
     f: Vec<usize>,
@@ -28,6 +31,7 @@ pub struct Sieve {
     pub primes: Vec<usize>,
 }
 
+#[snippet("lib_sieve")]
 impl Sieve {
     pub fn new(n: usize) -> Self {
         let mut f = vec![0; n + 1];

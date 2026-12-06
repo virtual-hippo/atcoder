@@ -1,5 +1,7 @@
+use cargo_snippet::snippet;
 // 以下から移植
 // https://github.com/atcoder/live_library/blob/master/comb.cpp
+#[snippet("lib_comb")]
 pub mod comb {
     use ac_library::modint::ModIntBase;
     use std::ops::Index;

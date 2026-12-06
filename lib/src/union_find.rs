@@ -1,3 +1,5 @@
+use cargo_snippet::snippet;
+#[snippet("lib_union_find")]
 pub struct UnionFind {
     /// 親頂点の番号
     par: Vec<usize>,
@@ -7,6 +9,7 @@ pub struct UnionFind {
     sid: Vec<usize>,
 }
 
+#[snippet("lib_union_find")]
 impl UnionFind {
     pub fn new(n: usize) -> Self {
         UnionFind { par: vec![0; n + 1], siz: vec![1; n + 1], sid: vec![0; n + 1] }

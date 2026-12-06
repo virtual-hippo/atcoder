@@ -27,15 +27,20 @@
 //! assert_eq!(decode(encode((1, -1))), (1, -1));
 //! ```
 
+use cargo_snippet::snippet;
+
 /// 既定の base。列の絶対値が 5 × 10^6 未満なら使える。
+#[snippet("lib_pair_codec")]
 pub const BASE: i64 = 10_000_000;
 
 /// `(r, c)` を `r * BASE + c` にまとめる。
+#[snippet("lib_pair_codec")]
 pub fn encode(p: (i64, i64)) -> i64 {
     encode_with(BASE, p)
 }
 
 /// [`encode`] の逆。列が負でも正しく戻せる。
+#[snippet("lib_pair_codec")]
 pub fn decode(k: i64) -> (i64, i64) {
     decode_with(BASE, k)
 }
@@ -44,6 +49,7 @@ pub fn decode(k: i64) -> (i64, i64) {
 ///
 /// デバッグビルドでは、列が `-base / 2 <= c < base - base / 2` の範囲外なら panic する
 /// （base が偶数なら `base - base / 2` は `base / 2` と同じ）。
+#[snippet("lib_pair_codec")]
 pub fn encode_with(base: i64, (r, c): (i64, i64)) -> i64 {
     debug_assert!(base >= 2, "base は 2 以上にしてください: {base}");
     debug_assert!(-base / 2 <= c && c < base - base / 2, "列 {c} が範囲外です（base = {base}）");
@@ -55,6 +61,7 @@ pub fn encode_with(base: i64, (r, c): (i64, i64)) -> i64 {
 /// 「`k` に一番近い `base` の倍数」を四捨五入で探し、それを `r * base` とみなす。
 /// `base / 2` を足してから、小さいほうへ切り捨てる（`div_euclid`）。
 /// `/` は 0 に向かって切り捨てるので、`k` が負のときに 1 ずれてしまう。
+#[snippet("lib_pair_codec")]
 pub fn decode_with(base: i64, k: i64) -> (i64, i64) {
     let r = (k + base / 2).div_euclid(base);
     (r, k - r * base)

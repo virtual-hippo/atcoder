@@ -1,13 +1,16 @@
 use ac_library::*;
+use cargo_snippet::snippet;
 
 ///
 /// 区間加算と区間の総和の取得を高速に行う
 ///
+#[snippet("lib_range_fenwick_tree")]
 pub struct RangeFenwickTree {
     bit0: FenwickTree<i64>,
     bit1: FenwickTree<i64>,
 }
 
+#[snippet("lib_range_fenwick_tree")]
 impl RangeFenwickTree {
     pub fn new(n: usize) -> Self {
         // 1-indexed

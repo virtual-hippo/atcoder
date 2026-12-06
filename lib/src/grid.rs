@@ -1,8 +1,11 @@
+use cargo_snippet::snippet;
 use proconio::{input, marker::Chars};
 
+#[snippet("lib_grid")]
 #[derive(Clone, Copy)]
 pub struct Pos(usize, usize);
 
+#[snippet("lib_grid")]
 #[derive(Clone, Copy)]
 pub enum Dir {
     Up,
@@ -10,6 +13,7 @@ pub enum Dir {
     Left,
     Right,
 }
+#[snippet("lib_grid")]
 impl Dir {
     pub fn into_char(&self) -> char {
         match self {
@@ -29,6 +33,7 @@ impl Dir {
         }
     }
 }
+#[snippet("lib_grid")]
 impl std::fmt::Display for Dir {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.into_char())
@@ -36,6 +41,7 @@ impl std::fmt::Display for Dir {
 }
 
 /// 空きマスを '.', 障害物のあるマスを '#' としたグリッド
+#[snippet("lib_grid")]
 #[derive(Clone)]
 pub struct Grid {
     /// グリッドの行数
@@ -48,6 +54,7 @@ pub struct Grid {
     pos: Pos,
 }
 
+#[snippet("lib_grid")]
 impl Grid {
     /// 新しいグリッドを作成する
     pub fn new(h: usize, w: usize, pos: Pos) -> Self {
@@ -113,11 +120,13 @@ impl Grid {
 /// 添字（0〜3）を「方向の番号」として使う。
 /// `visited[i][j][d]` のように方向ごとの状態を持つときや、
 /// `DIRS[d].0` で経路を "UDLR" の文字列として復元するときに便利。
+#[snippet("lib_neighbors")]
 pub const DIRS: [(char, isize, isize); 4] = [('U', -1, 0), ('D', 1, 0), ('L', 0, -1), ('R', 0, 1)];
 
 /// (i, j) の上下左右のうち h×w のグリッド内にあるマスを `(方向の番号, 行, 列)` で返す。
 ///
 /// 方向の番号 `d` は [`DIRS`] の添字。順番は U, D, L, R。
+#[snippet("lib_neighbors")]
 pub fn neighbors_with_dir(
     i: usize,
     j: usize,
@@ -132,6 +141,7 @@ pub fn neighbors_with_dir(
 }
 
 /// (i, j) の上下左右のうち h×w のグリッド内にあるマスを返す。
+#[snippet("lib_neighbors")]
 pub fn neighbors(i: usize, j: usize, h: usize, w: usize) -> impl Iterator<Item = (usize, usize)> {
     neighbors_with_dir(i, j, h, w).map(|(_, ni, nj)| (ni, nj))
 }

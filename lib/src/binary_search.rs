@@ -1,5 +1,7 @@
+use cargo_snippet::snippet;
 // list: [0: val, 1: val, 2: val, 3: val, 4: val, 5: val, 6: val]
 // if index <= 3 is ok return  (3, 4)
+#[snippet("lib_binary_search")]
 pub fn binary_search<F: Fn(i64) -> bool>(initial_pos: (i64, i64), is_ok: F) -> (i64, i64) {
     let mut left = initial_pos.0;
     let mut right = initial_pos.1;

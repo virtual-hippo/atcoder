@@ -1,11 +1,15 @@
+use cargo_snippet::snippet;
 use std::{convert::Infallible, ops};
+#[snippet("lib_segtree", prefix = "use std::{convert::Infallible, ops};")]
 pub trait Monoid {
     type S: Clone;
     fn identity() -> Self::S;
     fn op(a: &Self::S, b: &Self::S) -> Self::S;
 }
 
+#[snippet("lib_monoid_sum_i64")]
 pub struct SumI64(Infallible);
+#[snippet("lib_monoid_sum_i64")]
 impl Monoid for SumI64 {
     type S = i64;
     fn identity() -> Self::S {
@@ -16,7 +20,9 @@ impl Monoid for SumI64 {
     }
 }
 
+#[snippet("lib_monoid_min_i64")]
 pub struct MinI64(Infallible);
+#[snippet("lib_monoid_min_i64")]
 impl Monoid for MinI64 {
     type S = i64;
     fn identity() -> Self::S {
@@ -27,7 +33,9 @@ impl Monoid for MinI64 {
     }
 }
 
+#[snippet("lib_monoid_xor_u64")]
 pub struct XorU64(Infallible);
+#[snippet("lib_monoid_xor_u64")]
 impl Monoid for XorU64 {
     type S = u64;
     fn identity() -> Self::S {
@@ -38,7 +46,9 @@ impl Monoid for XorU64 {
     }
 }
 
+#[snippet("lib_monoid_gcd_u64")]
 pub struct GcdU64(Infallible);
+#[snippet("lib_monoid_gcd_u64")]
 impl GcdU64 {
     fn gcd(a: u64, b: u64) -> u64 {
         if b == 0 {
@@ -48,6 +58,7 @@ impl GcdU64 {
         }
     }
 }
+#[snippet("lib_monoid_gcd_u64")]
 impl Monoid for GcdU64 {
     type S = u64;
     fn identity() -> Self::S {
@@ -62,7 +73,9 @@ impl Monoid for GcdU64 {
 /// f ∘ g (= f(g(x)) で実装しているため, prod は配列の右側ほど先に適用される(通常とは逆の向き).
 /// AtCoder での実用性を考えると修正したほう良さそう
 ///
+#[snippet("lib_monoid_affine")]
 pub struct Affine(Infallible);
+#[snippet("lib_monoid_affine")]
 impl Monoid for Affine {
     type S = (i64, i64);
     fn identity() -> Self::S {
@@ -73,6 +86,7 @@ impl Monoid for Affine {
     }
 }
 
+#[snippet("lib_monoid_max_subarray")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MaxSubArrayState {
     pub max: i64,
@@ -80,13 +94,16 @@ pub struct MaxSubArrayState {
     pub suffix: i64,
     pub sum: i64,
 }
+#[snippet("lib_monoid_max_subarray")]
 impl MaxSubArrayState {
     pub fn from_value(x: i64) -> Self {
         Self { max: x.max(0), prefix: x.max(0), suffix: x.max(0), sum: x }
     }
 }
 
+#[snippet("lib_monoid_max_subarray")]
 pub struct MaxSubArray(Infallible);
+#[snippet("lib_monoid_max_subarray")]
 impl Monoid for MaxSubArray {
     type S = MaxSubArrayState;
     fn identity() -> Self::S {
@@ -102,11 +119,13 @@ impl Monoid for MaxSubArray {
     }
 }
 
+#[snippet("lib_segtree")]
 pub struct Segtree<M: Monoid> {
     n: usize,
     size: usize,
     data: Vec<M::S>,
 }
+#[snippet("lib_segtree")]
 impl<M: Monoid> Segtree<M> {
     pub fn new(n: usize) -> Self {
         vec![M::identity(); n].into()
@@ -183,6 +202,7 @@ impl<M: Monoid> Segtree<M> {
     }
 }
 
+#[snippet("lib_segtree")]
 impl<M: Monoid> From<Vec<M::S>> for Segtree<M> {
     fn from(xs: Vec<M::S>) -> Self {
         let n = xs.len();
@@ -201,6 +221,7 @@ impl<M: Monoid> From<Vec<M::S>> for Segtree<M> {
         tree
     }
 }
+#[snippet("lib_segtree")]
 impl<M: Monoid> FromIterator<M::S> for Segtree<M> {
     fn from_iter<T: IntoIterator<Item = M::S>>(iter: T) -> Self {
         let v = iter.into_iter().collect::<Vec<_>>();

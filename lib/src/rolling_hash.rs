@@ -1,3 +1,5 @@
+use cargo_snippet::snippet;
+#[snippet("lib_rolling_hash")]
 pub mod rolling_hash {
     use rand::Rng;
     use std::cmp::PartialEq;

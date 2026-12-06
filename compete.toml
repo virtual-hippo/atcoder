@@ -22,6 +22,7 @@ test-suite = "{{ manifest_dir }}/testcases/{{ bin_alias }}.yml"
 
 [template]
 src = '''
+// このコードには、コンテスト前に生成 AI を用いて作成し公開したライブラリを含むことがあります: https://github.com/virtual-hippo/atcoder
 #![allow(unused_imports)]
 use ac_library::*;
 use itertools::*;
@@ -37,38 +38,6 @@ fn main() {
 
     let ans = 0;
     println!("{}", ans);
-}
-
-// ------------------------------------------------------------------------------------------------
-// libs
-// 以下のコードには、コンテスト前に生成 AI を用いて作成し公開したものを含みます。
-// 参照: https://github.com/virtual-hippo/atcoder
-// ------------------------------------------------------------------------------------------------
-pub fn print_vec_1line<T: std::fmt::Display>(arr: &[T]) {
-    let msg = arr.iter().map(|x| format!("{}", x)).join(" ");
-    println!("{}", msg);
-}
-
-/// 上下左右の (方向の文字, 行の移動量, 列の移動量)。添字を「方向の番号」として使う
-pub const DIRS: [(char, isize, isize); 4] = [('U', -1, 0), ('D', 1, 0), ('L', 0, -1), ('R', 0, 1)];
-
-/// (i, j) の上下左右のうち h×w のグリッド内にあるマスを (方向の番号, 行, 列) で返す
-pub fn neighbors_with_dir(
-    i: usize,
-    j: usize,
-    h: usize,
-    w: usize,
-) -> impl Iterator<Item = (usize, usize, usize)> {
-    DIRS.iter().enumerate().filter_map(move |(d, &(_, di, dj))| {
-        let ni = i.checked_add_signed(di)?;
-        let nj = j.checked_add_signed(dj)?;
-        (ni < h && nj < w).then_some((d, ni, nj))
-    })
-}
-
-/// (i, j) の上下左右のうち h×w のグリッド内にあるマスを返す
-pub fn neighbors(i: usize, j: usize, h: usize, w: usize) -> impl Iterator<Item = (usize, usize)> {
-    neighbors_with_dir(i, j, h, w).map(|(_, ni, nj)| (ni, nj))
 }
 '''
 
